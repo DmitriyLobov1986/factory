@@ -6,7 +6,9 @@
   </producedTypes>
   <name>РеестрПлатежейСогласование</name>
   <objectBelonging>Adopted</objectBelonging>
-  <extension xsi:type="mdclassExtension:ReportExtension"/>
+  <extension xsi:type="mdclassExtension:ReportExtension">
+    <defaultForm>Extended</defaultForm>
+  </extension>
   <forms uuid="32232c30-4837-4364-9d68-636300d59006">
     <name>ФормаОтчета</name>
     <objectBelonging>Adopted</objectBelonging>

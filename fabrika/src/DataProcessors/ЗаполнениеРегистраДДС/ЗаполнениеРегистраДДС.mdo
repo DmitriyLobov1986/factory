@@ -295,6 +295,21 @@
         <value></value>
       </fillValue>
     </attributes>
+    <attributes uuid="03cb894d-afd5-4ce1-b41d-474dfc435706">
+      <name>ИндексКартинки</name>
+      <synonym>
+        <key>ru</key>
+        <value>Индекс картинки</value>
+      </synonym>
+      <type>
+        <types>Number</types>
+        <numberQualifiers>
+          <precision>10</precision>
+        </numberQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+    </attributes>
   </tabularSections>
   <forms uuid="6c57169f-0edd-450c-9fca-cfe0b9a7ec14">
     <name>Форма</name>

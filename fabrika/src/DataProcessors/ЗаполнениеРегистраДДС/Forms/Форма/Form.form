@@ -19,6 +19,54 @@
         <segments>Объект.РаспределениеПоСчетам</segments>
       </dataPath>
       <titleLocation>None</titleLocation>
+      <items xsi:type="form:FormField">
+        <name>РаспределениеПоСчетамИндексКартинки</name>
+        <id>124</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <dataPath xsi:type="form:DataPath">
+          <segments>Объект.РаспределениеПоСчетам.ИндексКартинки</segments>
+        </dataPath>
+        <titleLocation>None</titleLocation>
+        <extendedTooltip>
+          <name>РаспределениеПоСчетамИндексКартинкиРасширеннаяПодсказка</name>
+          <id>126</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>РаспределениеПоСчетамИндексКартинкиКонтекстноеМеню</name>
+          <id>125</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>PictureField</type>
+        <editMode>EnterOnInput</editMode>
+        <showInHeader>true</showInHeader>
+        <headerHorizontalAlign>Left</headerHorizontalAlign>
+        <showInFooter>true</showInFooter>
+        <extInfo xsi:type="form:ImageFieldExtInfo">
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <horizontalStretch>true</horizontalStretch>
+          <verticalStretch>true</verticalStretch>
+          <hyperlink>true</hyperlink>
+          <valuesPicture xsi:type="core:PictureRef">
+            <picture>CommonPicture.ПрочиеПользовательскиеНастройки</picture>
+          </valuesPicture>
+          <border xsi:type="core:BorderDef">
+            <style>Single</style>
+            <width>1</width>
+          </border>
+          <fileDragMode>AsFileRef</fileDragMode>
+        </extInfo>
+      </items>
       <items xsi:type="form:FormGroup">
         <name>РаспределениеПоСчетамГруппа1</name>
         <id>110</id>
@@ -669,31 +717,6 @@
       <contextMenu>
         <name>РаспределениеПоСчетамКонтекстноеМеню</name>
         <id>2</id>
-        <items xsi:type="form:Button">
-          <name>РаспределениеПоСчетамКонтекстноеМенюСвернутьСтроки</name>
-          <id>102</id>
-          <visible>true</visible>
-          <enabled>true</enabled>
-          <userVisible>
-            <common>true</common>
-          </userVisible>
-          <extendedTooltip>
-            <name>РаспределениеПоСчетамКонтекстноеМенюСвернутьСтрокиРасширеннаяПодсказка</name>
-            <id>103</id>
-            <type>Label</type>
-            <autoMaxWidth>true</autoMaxWidth>
-            <autoMaxHeight>true</autoMaxHeight>
-            <extInfo xsi:type="form:LabelDecorationExtInfo">
-              <horizontalAlign>Left</horizontalAlign>
-            </extInfo>
-          </extendedTooltip>
-          <commandName>Form.Command.СвернутьСтроки</commandName>
-          <representation>Auto</representation>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <placementArea>UserCmds</placementArea>
-          <representationInContextMenu>Auto</representationInContextMenu>
-        </items>
         <autoFill>true</autoFill>
       </contextMenu>
       <changeRowSet>true</changeRowSet>
@@ -1506,6 +1529,23 @@
       <value>Валютный рассчёт</value>
     </title>
     <id>9</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ИндексКартинки</name>
+    <title>
+      <key>ru</key>
+      <value>Индекс картинки</value>
+    </title>
+    <id>10</id>
     <valueType>
       <types>Boolean</types>
     </valueType>
