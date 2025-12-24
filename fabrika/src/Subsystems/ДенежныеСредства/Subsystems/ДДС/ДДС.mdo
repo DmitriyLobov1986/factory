@@ -14,5 +14,6 @@
   <content>Report.ДДС</content>
   <content>Report.Задачи</content>
   <content>InformationRegister.ЗапрещённыеСтраны</content>
+  <content>Constant.ПутьВыгрузкиРеестраЗапад</content>
   <parentSubsystem>Subsystem.ДенежныеСредства</parentSubsystem>
 </mdclass:Subsystem>

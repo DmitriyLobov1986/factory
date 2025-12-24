@@ -11552,6 +11552,13 @@
 		</right>
 	</object>
 	<object>
+		<name>Constant.ПутьВыгрузкиРеестраЗапад</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Catalog.ПоставляемыеДополнительныеОтчетыИОбработки.TabularSection.Совместимость</name>
 		<right>
 			<name>View</name>
@@ -26200,6 +26207,13 @@
 		<right>
 			<name>Edit</name>
 			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>Constant.ПутьВыгрузкиРеестраРФ</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
 		</right>
 	</object>
 	<object>

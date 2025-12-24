@@ -1327,6 +1327,7 @@
   <commonCommands>CommonCommand.ДополнительныеОтчетыТаможня</commonCommands>
   <commonCommands>CommonCommand.ДополнительныеОбработкиДенежныеСредства</commonCommands>
   <commonCommands>CommonCommand.ирРедактироватьОбъект</commonCommands>
+  <commonCommands>CommonCommand.ОткрытьОбщуюФормуУстановкиНастроекДдс</commonCommands>
   <commandGroups>CommandGroup.Взаимодействия</commandGroups>
   <commandGroups>CommandGroup.ВыполнениеОбменаДанными</commandGroups>
   <commandGroups>CommandGroup.ирКоманднаяПанельФормы</commandGroups>
@@ -1463,6 +1464,8 @@
   <constants>Constant.ОтображатьГруппыДоступаОрганизации</constants>
   <constants>Constant.ИспользоватьРаспределениеПоПокупателям</constants>
   <constants>Constant.ЗагрузкаИзБухгалтерии</constants>
+  <constants>Constant.ПутьВыгрузкиРеестраЗапад</constants>
+  <constants>Constant.ПутьВыгрузкиРеестраРФ</constants>
   <commonForms>CommonForm.АвтономнаяРабота</commonForms>
   <commonForms>CommonForm.БиблиотекаФайлов</commonForms>
   <commonForms>CommonForm.ВводАдреса</commonForms>
@@ -1563,6 +1566,7 @@
   <commonForms>CommonForm.ирНевозможноВТонкомКлиенте</commonForms>
   <commonForms>CommonForm.ирОтладкаВнешнихОбработокБСП</commonForms>
   <commonForms>CommonForm.ОбщаяФормаТабличныхКонстант</commonForms>
+  <commonForms>CommonForm.ФормаУстановкиНастроекДдс</commonForms>
   <catalogs>Catalog.Валюты</catalogs>
   <catalogs>Catalog.ВариантыОтветовАнкет</catalogs>
   <catalogs>Catalog.ВариантыОтчетов</catalogs>

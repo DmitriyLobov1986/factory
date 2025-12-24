@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Constant xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a4eb9c5c-5a12-47df-964d-3f5dc917794e">
+  <producedTypes>
+    <managerType typeId="2eeb5634-e2d4-4ea5-8d83-a8b240772e0e" valueTypeId="a195d607-fe9c-40e7-9423-4626a55ca773"/>
+    <valueManagerType typeId="821d5019-76a7-4fe5-9ca5-2e420fbfdebe" valueTypeId="33cfd5b2-bea6-43a0-b5be-ff2cfe46dd43"/>
+    <valueKeyType typeId="1a97f0f7-d53a-42e3-8ef7-3a994264354b" valueTypeId="39f4b029-ac30-47d8-98a3-a069d6f73494"/>
+  </producedTypes>
+  <name>ПутьВыгрузкиРеестраРФ</name>
+  <synonym>
+    <key>ru</key>
+    <value>Путь выгрузки реестра РФ</value>
+  </synonym>
+  <type>
+    <types>String</types>
+    <stringQualifiers>
+      <length>50</length>
+    </stringQualifiers>
+  </type>
+  <useStandardCommands>true</useStandardCommands>
+  <minValue xsi:type="core:UndefinedValue"/>
+  <maxValue xsi:type="core:UndefinedValue"/>
+  <dataLockControlMode>Managed</dataLockControlMode>
+</mdclass:Constant>

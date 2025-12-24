@@ -10,5 +10,8 @@
   <content>Catalog.Организации</content>
   <content>Enum.ВидДоговораКонтрагента</content>
   <content>Catalog.ПолучателиДДС</content>
+  <content>Constant.ПутьВыгрузкиРеестраРФ</content>
+  <content>CommonForm.ФормаУстановкиНастроекДдс</content>
+  <content>CommonCommand.ОткрытьОбщуюФормуУстановкиНастроекДдс</content>
   <parentSubsystem>Subsystem.ДенежныеСредства</parentSubsystem>
 </mdclass:Subsystem>
