@@ -140,4 +140,12 @@
       <value>ИП_Прохоров</value>
     </synonym>
   </enumValues>
+  <enumValues uuid="66be90f1-9cc8-475d-afae-ac4a0b15b878">
+    <name>Арм_Филиал</name>
+    <synonym>
+      <key>ru</key>
+      <value>Арм_Филиал</value>
+    </synonym>
+    <comment>Представительство Арм в России</comment>
+  </enumValues>
 </mdclass:Enum>

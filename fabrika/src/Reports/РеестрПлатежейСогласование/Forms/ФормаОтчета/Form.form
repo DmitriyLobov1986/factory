@@ -938,6 +938,7 @@
     <callType>After</callType>
   </handlers>
   <excludedCommands>Generate</excludedCommands>
+  <autoSaveDataInSettings>Use</autoSaveDataInSettings>
   <saveWindowSettings>true</saveWindowSettings>
   <autoTitle>true</autoTitle>
   <autoUrl>true</autoUrl>
@@ -1566,11 +1567,10 @@
         <role>Role.ФинансовыйОтдел</role>
       </for>
     </use>
-    <action xsi:type="form:FormExtensionCommandHandlerContainer">
-      <handlers>
-        <name>Расш1_РедактироватьРеестрДетальноПосле</name>
-        <callType>After</callType>
-      </handlers>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>РедактироватьРеестрДетально</name>
+      </handler>
     </action>
     <representation>TextPicture</representation>
     <currentRowUse>Auto</currentRowUse>
