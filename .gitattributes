@@ -1,0 +1,19 @@
+# EOL-политика: в git храним LF, в worktree отдаём CRLF (EDT на Windows пишет CRLF).
+# Убирает фантомные диффы 4937 файлов из-за переводов строк.
+* text=auto eol=crlf
+
+# Бинарные файлы — никакой нормализации
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.bmp binary
+*.ico binary
+*.ttf binary
+*.eot binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+*.gz binary

@@ -1,1 +1,14 @@
 /.metadata/
+v8project.local.yaml
+# runtime-состояние v8-runner (workPath = корень репо)
+/logs/
+/build/
+/hash-storages/
+/edt-workspace/
+/designer/
+/ibcmd-data/
+/temp/
+/convert/
+# окружение агента: зависимости не в git
+/.opencode/node_modules/
+__pycache__/

@@ -1,0 +1,33 @@
+schema: spec-driven
+
+context: |
+  1С:Предприятие 8.3, конфигурация «Фабрика», исходники в формате EDT:
+  fabrika/ — конфигурация, fabrika.Основное/ и fabrika.БОНД_Коннектор/ — расширения.
+  Разработка: Linux-агент (OpenCode) правит EDT-исходники напрямую (.mdo, Form.form, Module.bsl).
+  Сборка/синтаксис/запуск — через MCP v8-runner на Windows (http://16x-testdeductor01.one.local:3000/mcp).
+  Dev-база: docker_fabrica (Srvr="10.10.234.102") — единственная цель сборки агента.
+  Рабочая база Fabrika — прод, агенту недоступна; релиз в неё — только вручную (Дмитрий).
+  Git: main = прод, dev = линия разработки (соответствует docker_fabrica);
+  change-ветки <область>/<change> от dev; merge в dev; релиз dev→main — по явной команде.
+  Проверка: build_project + check_syntax_edt (MCP); приёмка — launch_app глазами Дмитрия.
+  Формы — EDT-схема (g5.1c.ru/v8/dt/form), не Designer XML; скилы Широкова применимы
+  к Designer XML (через convert) и к MXL напрямую.
+
+# Per-artifact rules (optional)
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
