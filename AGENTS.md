@@ -40,7 +40,7 @@
 - **`v8-runner init`** (разовый) выполнен 2026-12-09: `edt-workspace/` инициализирован, 3 проекта импортированы. Повторять при пересоздании workspace (первый прогон может упасть на плавающем таймауте импорта — повторить).
 - **Порядок проверок**: `check_syntax_edt` — только **после** `build` (workspace синхронизируется с исходниками при build; syntax до build проверяет старое состояние).
 - **Фон синтакс-проверки**: ~4561 issue (INFO 175 / WARNING 3609 / ERROR 777) — существующее состояние конфигурации. Критерий приёмки правок: **новых issues нет**.
-- **Режимы build**: `full-rebuild` (~7:45) и «no changes» — рабочие; **инкрементальный partial load падает на кириллице** (платформа не читает listFile: «Ошибка чтения файла-списка») — до фикса v8-runner использовать `--full-rebuild`.
+- **Режимы build**: `full-rebuild` (~7:45) и «no changes» — рабочие; **инкрементальный partial load падает** («Ошибка чтения файла-списка», 1cv8 умирает за ~4 с). Кодировка listFile и командная строка **не причина** (реальная cmdline перехвачена — идентична работающей ручной; тот же listFile из PowerShell грузится во всех вариантах запуска). Причина — обвязка запуска дочернего процесса в v8-runner (env/job/дескрипторы); тексты issues — `temp/v8-runner-issues.md`, до фикса использовать `--full-rebuild`.
 - `execution_timeout: 1800000` в `v8project.yaml` — full-rebuild не влезает в дефолтные 5 мин (top-level ключи local-overlay не поддерживает).
 - **MCP-сервер** (`mcp serve http`, порт 3000): старт foreground-паттерном `ssh win1c "cd C:\progs\edt\fabrProject\repo; C:\tools\v8-runner\v8-runner.exe mcp serve http"` — ssh-обёртка уходит в background, сервер **выживает** при её отвале (`Start-Process -WindowStyle Hidden` умирает). Сервер **кэширует конфиг при старте** — правки `v8project*.yaml` требуют рестарта (kill + поднять). Инструменты подхватываются сессией opencode динамически, рестарт сессии не нужен.
 
@@ -136,7 +136,7 @@
 1. `fix/reestr-glossab` — WIP-ветка с правками отчёта «РеестрПлатежейСогласование» (WIP Дмитрия) — судьбу решает Дмитрий (merge в dev / держать / удалить).
 2. Стэши: `stash`, `hide_fill_dds` — не трогать без команды Дмитрия.
 3. `main` ↔ `origin/main` (ahead 7 / behind 1, на origin дубль коммита «Переход на 8.3.27») — синхронизация, решение Дмитрия.
-4. Issues в v8-runner: (а) искажение кавычек `connection` в cmdline; (б) partial load listFile с кириллицей — подготовить тексты, публикует Дмитрий.
+4. Issues в v8-runner: (а) искажение кавычек `connection` в cmdline; (б) partial load падает только из-под v8-runner (cmdline идентична работающей ручной) — **тексты готовы в `temp/v8-runner-issues.md`**, публикует Дмитрий.
 
 Первый тестовый прогон цикла разработки (2026-12-09…11) пройден полностью: change `add-feshnonline-org-type` (архив `openspec/changes/archive/2026-12-11-*`, спека `specs/enums/tip-organizacii`). Журнал затыков и тайминги — `temp/agent-todos/test-run-2026-12-09.md`.
 
