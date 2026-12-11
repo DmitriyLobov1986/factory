@@ -148,4 +148,11 @@
     </synonym>
     <comment>Представительство Арм в России</comment>
   </enumValues>
+  <enumValues uuid="c31e5ad9-6778-441d-94ae-7334714257ef">
+    <name>ФешнОнлайн</name>
+    <synonym>
+      <key>ru</key>
+      <value>ФешнОнлайн</value>
+    </synonym>
+  </enumValues>
 </mdclass:Enum>
