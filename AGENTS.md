@@ -30,6 +30,20 @@
 - CIFS-шара `/mnt/edt` — не для symlink и не для venv/ИБ (медленно, `nounix`).
 - git по SMB: `safe.directory` для репо уже настроен.
 
+## Сборка v8-runner: правила, выведенные тестовым прогоном (2026-12-09/11)
+
+- **`v8project.local.yaml`** (machine-local, не в git; шаблон — `v8project.local.example.yaml`):
+  - `infobase.connection` — **БЕЗ кавычек внутри**: `'Srvr=10.10.234.102;Ref=docker_fabrica'`. v8-runner при передаче в cmdline искажает `"` (типографские «ёлочки»), 1cv8 не распознаёт `Srvr` → «Сервер 1С:Предприятия не обнаружен» с адресами самого win1c:1542;
+  - `infobase.user` + `password` — **обязательны** (batch-DESIGNER требует аутентификацию ИБ);
+  - `tools.edt_cli.path` — абсолютный путь к `1cedtcli.exe` (по строке версии v8-runner установку не находит; на win1c есть EDT 2024.1 и 2025.1, рабочий — 2025.1);
+  - `tools.platform.version: '8.3.27.2074'` — версия кластера.
+- **`v8-runner init`** (разовый) выполнен 2026-12-09: `edt-workspace/` инициализирован, 3 проекта импортированы. Повторять при пересоздании workspace (первый прогон может упасть на плавающем таймауте импорта — повторить).
+- **Порядок проверок**: `check_syntax_edt` — только **после** `build` (workspace синхронизируется с исходниками при build; syntax до build проверяет старое состояние).
+- **Фон синтакс-проверки**: ~4561 issue (INFO 175 / WARNING 3609 / ERROR 777) — существующее состояние конфигурации. Критерий приёмки правок: **новых issues нет**.
+- **Режимы build**: `full-rebuild` (~7:45) и «no changes» — рабочие; **инкрементальный partial load падает на кириллице** (платформа не читает listFile: «Ошибка чтения файла-списка») — до фикса v8-runner использовать `--full-rebuild`.
+- `execution_timeout: 1800000` в `v8project.yaml` — full-rebuild не влезает в дефолтные 5 мин (top-level ключи local-overlay не поддерживает).
+- **MCP-сервер** (`mcp serve http`, порт 3000): старт foreground-паттерном `ssh win1c "cd C:\progs\edt\fabrProject\repo; C:\tools\v8-runner\v8-runner.exe mcp serve http"` — ssh-обёртка уходит в background, сервер **выживает** при её отвале (`Start-Process -WindowStyle Hidden` умирает). Сервер **кэширует конфиг при старте** — правки `v8project*.yaml` требуют рестарта (kill + поднять). Инструменты подхватываются сессией opencode динамически, рестарт сессии не нужен.
+
 ## Воркфлоу разработки: OpenSpec + superpowers TDD
 
 Спецификации — **OpenSpec** (root = корень репо), реализация — **superpowers TDD**. Работа — в **основном чекауте** репо на change-ветках, не в worktree (MCP v8-runner привязан к каталогу репо; параллельных сессий нет).
@@ -56,6 +70,19 @@
 - После смены ветки — `build --full-rebuild` (восстановление инкрементального состояния).
 - `dump_config` — только когда правки сделаны руками в Конфигураторе (EDT пишет в исходники сам).
 - `convert` — только для объектов, сгенерированных навыками Широкова (Designer XML → EDT).
+
+Скилы по этапам (superpowers обязательны — загружаются в каждую сессию; проектные — из `.opencode/skills/`):
+
+| Этап | Скил |
+|---|---|
+| Уточнение запроса, план прогона | `brainstorming` (при неясности) |
+| Коммиты | `git-commit` (conventional) |
+| Артефакты change | `openspec-propose` |
+| Архивация change | `openspec-archive-change` (+ `openspec-sync-specs`) |
+| Сборка/синтаксис/запуск/диагностика v8-runner | `v8-runner` (references: project-workflows, troubleshooting) |
+| Падения, неожиданное поведение | `systematic-debugging` (до предложенных фиксов) |
+| Реализация | `test-driven-development` (адаптировано: до YAxUnit «тест» = build + check_syntax + приёмка глазами) |
+| Перед докладом «готово» | `verification-before-completion` |
 
 ## Релиз в прод (форма A)
 
@@ -99,22 +126,24 @@
 ## Правила работы с проектом
 
 - Не выполнять `init`/`config init`/`tools download` без пользователя — они Windows-only, разовые.
-- MCP `v8-runner` недоступен → агент проверяет порт 3000 (`curl --noproxy '*' http://16x-testdeductor01.one.local:3000/mcp`): **порт свободен и процесса v8-runner нет → стартует сервер сам** по ssh win1c (PowerShell `Start-Process`, детачнуто от ssh-сессии, каталог репо), ждёт ответа и докладывает. Порт занят или старт не удался → докладывает и **не трогает** (чужие процессы на порту не убивать).
-- Windows-машина: `16x-testdeductor01.one.local` (10.10.216.33), SSH-алиас `win1c`, доступна SMB/RDP/SSH.
-- Запуск MCP — агент стартует по ssh (см. выше); ручной вариант: в RDP `cd C:\progs\edt\fabrProject\repo; v8-runner mcp serve http` (консоль не закрывать). Лаунчер (вариант 1: `mcp-serve.ps1` + Task Scheduler при логоне) — отложен.
+- MCP `v8-runner` недоступен → агент проверяет порт 3000 (`curl --noproxy '*' http://16x-testdeductor01.one.local:3000/mcp`): **порт свободен и процесса v8-runner нет → стартует сервер сам** по ssh win1c foreground-паттерном (команда — в разделе «Сборка v8-runner»), ждёт ответа и докладывает. Порт занят или старт не удался → докладывает и **не трогает** (чужие процессы на порту не убивать).
+- Windows-машина: `16x-testdeductor01.one.local` (10.10.216.33), SSH-алиас `win1c`, доступна SMB/RDP/SSH. Дефолтный shell по ssh — PowerShell 5.1: `&&` не работает, разделять команды через `;`.
+- Запуск MCP — агент стартует по ssh (см. выше); ручной вариант: в RDP `cd C:\progs\edt\fabrProject\repo; v8-runner mcp serve http` (консоль не закрывать). Лаунчер (`mcp-serve.ps1` + Task Scheduler при логоне user069) — в очереди инфраструктурных changes.
 - Рабочая база Fabrika — агенту не принадлежит ни в каком виде (см. «Модель»).
 
-## Стартовый чек-лист (хвосты до первого change)
+## Хвосты (по состоянию на 2026-12-11, после тестового прогона)
 
-1. Незакоммиченные правки `БОНД_Коннектор` на `main` — разобрать (перенести на dev?).
-2. Стэши: `stash`, `hide_fill_dds`.
-3. Локальный `main` (89eddac) ≠ `origin/main` (32a0520) — синхронизировать с GitHub.
-4. `dev` ahead 4 от `origin/dev` — запушить.
-5. Стек-файлы (`AGENTS.md`, `opencode.json`, `v8project.yaml`, `.opencode/`, `openspec/`) не закоммичены — определить состав первого коммита.
+1. `fix/reestr-glossab` — WIP-ветка с правками отчёта «РеестрПлатежейСогласование» (WIP Дмитрия) — судьбу решает Дмитрий (merge в dev / держать / удалить).
+2. Стэши: `stash`, `hide_fill_dds` — не трогать без команды Дмитрия.
+3. `main` ↔ `origin/main` (ahead 7 / behind 1, на origin дубль коммита «Переход на 8.3.27») — синхронизация, решение Дмитрия.
+4. Issues в v8-runner: (а) искажение кавычек `connection` в cmdline; (б) partial load listFile с кириллицей — подготовить тексты, публикует Дмитрий.
+
+Первый тестовый прогон цикла разработки (2026-12-09…11) пройден полностью: change `add-feshnonline-org-type` (архив `openspec/changes/archive/2026-12-11-*`, спека `specs/enums/tip-organizacii`). Журнал затыков и тайминги — `temp/agent-todos/test-run-2026-12-09.md`.
 
 ## Очередь инфраструктурных changes (OpenSpec)
 
-1. **podman-кластер 1С** на этой Linux-машине (`10.10.234.102`, Ref `docker_fabrica`): образ, контейнер, firewall 1541 для win1c; в нём же — первый полный прогон `build_project` + `check_syntax_edt` (проверка EDT CLI 2025.2.3).
-2. **Релиз-скрипт** `scripts/release.ps1` (форма A) — после podman-кластера; предусловие — права `user069`.
+1. ~~Podman-кластер 1С~~ — **выполнен вне OpenSpec**: кластер 10.10.234.102 жив (ragent/rmngr/rphost, порты 1540/1541/1560:1591), полный прогон `build_project` + `check_syntax_edt` прошёл 2026-12-09. Кластером владеет юзер `share` (rootless podman, доступа у агента нет).
+2. **Лаунчер MCP v8-runner**: `mcp-serve.ps1` + задача Task Scheduler на win1c (логон user069) — сейчас старт foreground-ssh руками агента.
+3. **Релиз-скрипт** `scripts/release.ps1` (форма A) — предусловие: права `user069` на Fabrika.
 
-Отложено: лаунчер MCP (вариант 1), YAxUnit (первый change с бизнес-логикой), Vanessa (серийные UI-приёмки).
+Отложено: YAxUnit (первый change с бизнес-логикой), Vanessa (серийные UI-приёмки).

@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/alkoleft/v8-runner-rust/master/docs/schemas/v8project.local.schema.json
+# Шаблон machine-local оверлея v8-runner. Скопировать в v8project.local.yaml (он не в git).
+# Правила заполнения — AGENTS.md, раздел «Сборка v8-runner: правила, выведенные тестовым прогоном».
+
+workPath: C:\progs\edt\fabrProject\repo
+
+infobase:
+  # ВАЖНО: БЕЗ кавычек внутри значения — v8-runner искажает " при передаче в cmdline 1cv8,
+  # 1cv8 перестаёт распознавать Srvr («Сервер 1С:Предприятия не обнаружен»).
+  connection: 'Srvr=10.10.234.102;Ref=docker_fabrica'
+  user: <ПользовательИБ>          # batch-загрузка DESIGNER требует аутентификацию ИБ
+  password: '<ПарольИБ>'
+
+tools:
+  platform:
+    path: 'C:\Program Files\1cv8'
+    version: '8.3.27.2074'         # версия кластера docker_fabrica
+  edt_cli:
+    # Абсолютный путь: по строке версии v8-runner установку EDT не находит.
+    # На win1c установлены EDT 2024.1 и 2025.1 (см. AppData\Local\1C\1cedtstart\installations).
+    path: 'C:\Users\user069\AppData\Local\1C\1cedtstart\installations\1C_EDT 2025.1\1cedt\1cedtcli.exe'
+
+mcp:
+  http:
+    bind_address: '0.0.0.0:3000'   # доступ с Linux: http://16x-testdeductor01.one.local:3000/mcp
+    stateful_sessions: true
+  execution:
+    max_concurrent_calls: 1
